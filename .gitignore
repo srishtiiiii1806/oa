@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+dist/
+build/
+.expo/
+.next/
+*.egg-info/
+__pycache__/
+*.pyc
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.nyc_output/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+test.db
+
+# Mobile
+ios/Pods/
+android/.gradle/
+
+# OS
+Thumbs.db
+.AppleDouble
+.LSOverride

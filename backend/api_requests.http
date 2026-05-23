@@ -1,0 +1,86 @@
+"""Test API requests using HTTP file."""
+
+### Variables
+@baseUrl = http://localhost:8000
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Create Enquiry - Booking
+POST {{baseUrl}}/enquiry
+Content-Type: application/json
+
+{
+  "channel": "whatsapp",
+  "customer_name": "Sarah Mitchell",
+  "message": "Hi, I'd like to book an appointment for next week. Do you have any slots available on Tuesday or Wednesday?"
+}
+
+### Create Enquiry - Pricing Question
+POST {{baseUrl}}/enquiry
+Content-Type: application/json
+
+{
+  "channel": "email",
+  "customer_name": "John Smith",
+  "message": "Could you provide pricing information for your premium plan? How much does it cost per month?"
+}
+
+### Create Enquiry - Complaint
+POST {{baseUrl}}/enquiry
+Content-Type: application/json
+
+{
+  "channel": "call",
+  "customer_name": "Emily Johnson",
+  "message": "I'm very disappointed with the service I received. The issue from last week still hasn't been resolved. This is unacceptable."
+}
+
+### Create Enquiry - Support Request
+POST {{baseUrl}}/enquiry
+Content-Type: application/json
+
+{
+  "channel": "whatsapp",
+  "customer_name": "Michael Brown",
+  "message": "I need help with my account. I can't seem to log in and I need assistance ASAP."
+}
+
+### Create Enquiry - Random Message (No SOP Match)
+POST {{baseUrl}}/enquiry
+Content-Type: application/json
+
+{
+  "channel": "email",
+  "customer_name": "David Wilson",
+  "message": "Hello, I'm reaching out regarding a unique situation that doesn't fit standard categories."
+}
+
+### Get Enquiry History
+# Use the job_id from one of the create responses above
+GET {{baseUrl}}/enquiry/enq_{{jobId}}/history
+
+### Schedule Follow-Up
+# Use enquiry ID from create response
+POST {{baseUrl}}/enquiry/enq_{{jobId}}/follow-up
+Content-Type: application/json
+
+{
+  "delay_minutes": 30,
+  "message_template": "Hi, just checking in to see if you've had a chance to think about our proposal."
+}
+
+### Escalate Enquiry
+# Use enquiry ID from create response
+POST {{baseUrl}}/enquiry/enq_{{jobId}}/escalate
+Content-Type: application/json
+
+{
+  "reason": "Customer expressed frustration, requires manager attention"
+}
+
+### Root Endpoint
+GET {{baseUrl}}/
+
+### API Documentation
+GET {{baseUrl}}/docs
